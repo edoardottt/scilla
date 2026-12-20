@@ -181,6 +181,8 @@ func ReportSubcommandHandler(userInput input.Input, mutex *sync.Mutex,
 		subdomains = opendb.AppendDBSubdomains(threatminer, subdomains)
 		dnsreponoc := opendb.DNSRepoNocSubdomains(urlUtils.CleanProtocol(target), false)
 		subdomains = opendb.AppendDBSubdomains(dnsreponoc, subdomains)
+		certspotter := opendb.CertSpotterSubdomains(urlUtils.CleanProtocol(target), false)
+		subdomains = opendb.AppendDBSubdomains(certspotter, subdomains)
 
 		// Service Not Working
 		// bufferOverrun := opendb.BufferOverrunSubdomains(urlUtils.CleanProtocol(target), false)
@@ -364,6 +366,8 @@ func SubdomainSubcommandHandler(userInput input.Input, mutex *sync.Mutex,
 		subdomains = opendb.AppendDBSubdomains(threatminer, subdomains)
 		dnsreponoc := opendb.DNSRepoNocSubdomains(urlUtils.CleanProtocol(target), false)
 		subdomains = opendb.AppendDBSubdomains(dnsreponoc, subdomains)
+		certspotter := opendb.CertSpotterSubdomains(urlUtils.CleanProtocol(target), userInput.SubdomainPlain)
+		subdomains = opendb.AppendDBSubdomains(certspotter, subdomains)
 
 		// Service Not Working
 		// bufferOverrun := opendb.BufferOverrunSubdomains(urlUtils.CleanProtocol(target), userInput.SubdomainPlain)
